@@ -169,9 +169,9 @@ const mid="Mitte";
 const FORKS={
   f40g2:{name:"Fox 40 Factory GRIP2",travels:[203,200],max:120,e:false,
     calc:kg=>({psi:interp(FOX_KG,T.f40old,kg),rows:[["Rebound LSR",clk(interp(FOX_KG,T.f40oldL,kg))],["Rebound HSR",clk(interp(FOX_KG,T.f40oldL,kg))],["Druckstufe LSC","6 Klicks"],["Druckstufe HSC",mid]]})},
-  f38g:{name:"Fox 38 Factory GRIP",travels:[170,160,180],max:125,e:false,
-    calc:(kg,tr)=>({psi:interp(MK_KG,M.f38,kg)+(tr-160)*0.2,rows:[["Rebound",clk(interp(MK_KG,M.f38L,kg))],["Druckstufe","Hebel offen, Feinverstellung Mitte"]]})},
-  f38g2:{name:"Fox 38 Factory GRIP2",travels:[170,160,180],max:125,e:false,
+  f38g2:{name:"Fox 38 Factory GRIP2 (bis 2024)",travels:[170,160,180],max:125,e:false,
+    calc:(kg,tr)=>({psi:interp(MK_KG,M.f38,kg)+(tr-160)*0.2,rows:[["Rebound LSR",clk(interp(MK_KG,M.f38L,kg))],["Rebound HSR",mid],["Druckstufe HSC",clk(interp(MK_KG,M.f38HSC,kg))],["Druckstufe LSC",clk(interp(MK_KG,M.f38LSC,kg))]]})},
+  f38x2:{name:"Fox 38 Factory GRIP X2 (ab 2025)",travels:[170,160,180],max:125,e:false,
     calc:(kg,tr)=>({psi:interp(MK_KG,M.f38,kg)+(tr-160)*0.2,rows:[["Rebound LSR",clk(interp(MK_KG,M.f38L,kg))],["Rebound HSR",mid],["Druckstufe HSC",clk(interp(MK_KG,M.f38HSC,kg))],["Druckstufe LSC",clk(interp(MK_KG,M.f38LSC,kg))]]})}
 };
 
