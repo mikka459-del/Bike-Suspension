@@ -178,8 +178,6 @@ const FORKS={
 // ===== Dämpfer =====
 // type: air (Faktor relativ zu Float X/Super Deluxe) oder coil (brand rs/fox)
 const SHOCKS={
-  dhx:{name:"Fox DHX Factory (Coil)",type:"coil",brand:"fox",
-    rows:kg=>[["Rebound",clk(interp(SC_KG,DHX2_L,kg))],["Druckstufe LSC",mid],["Vorspannung","1–2 Umdrehungen"]]},
   dhx2:{name:"Fox DHX2 Factory (Coil)",type:"coil",brand:"fox",
     rows:kg=>[["Rebound LSR",clk(interp(SC_KG,DHX2_L,kg))],["Rebound HSR",clk(interp(SC_KG,DHX2_H,kg))],["Druckstufe LSC","7 Klicks"],["Druckstufe HSC","4 Klicks"],["Vorspannung","1–2 Umdrehungen"]]},
   sdc:{name:"RockShox Super Deluxe Coil",type:"coil",brand:"rs",
