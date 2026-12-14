@@ -31,17 +31,38 @@
   td b{font-size:1.08rem}
   .pm{color:var(--muted);font-size:.85rem}
   .note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
-  .hidden{display:none}
+  .hidden{display:none!important}
   details{margin-top:10px}
   summary{cursor:pointer;color:var(--accent);font-size:.9rem}
   ol{padding-left:20px;margin:8px 0} li{margin:4px 0;font-size:.9rem}
+  nav.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);padding:8px 0}
+  nav.tabs button{padding:10px 2px;font-size:.85rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+  nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#14181d;font-weight:700}
+  .btn{display:inline-block;padding:11px 14px;font-size:.95rem;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);margin:10px 8px 0 0}
+  .btn.main{background:var(--accent);color:#14181d;font-weight:700}
+  .btn.small{padding:6px 10px;font-size:.82rem;margin:6px 6px 0 0}
+  .btn.danger{border-color:#d9675b;color:#d9675b}
+  input[type=text],input[type=date],textarea{width:100%;padding:11px 10px;font-size:1rem;background:#11151a;color:var(--text);border:1px solid var(--line);border-radius:8px;font-family:inherit}
+  textarea{min-height:70px}
+  .big{font-size:1.4rem;font-weight:700}
+  .entry{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;background:#181d23}
+  .entry .hd{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+  .entry .hd span{color:var(--muted);font-weight:400;font-size:.85rem}
+  .entry p{margin:4px 0;font-size:.9rem}
+  .ok{color:#5cb85c} .bad{color:#e0b341}
 </style>
 </head>
 <body>
 <main>
   <h1>Fahrwerks-Rechner</h1>
-  <p class="sub">Startwerte für Luftdruck bzw. Feder, Rebound und Druckstufe. Danach Sag messen und nachjustieren.</p>
+  <nav class="tabs">
+    <button data-tab="rechner" class="on">Rechner</button>
+    <button data-tab="sag">Sag</button>
+    <button data-tab="reifen">Reifen</button>
+    <button data-tab="log">Logbuch</button>
+  </nav>
 
+  <div id="shared">
   <section>
     <h2>Bike</h2>
     <label for="bike">Rahmen</label>
@@ -61,6 +82,9 @@
     <div class="gear" id="gear"></div>
     <div class="sum"><span>Fahrgewicht gesamt</span><span id="total">–</span></div>
   </section>
+  </div>
+
+  <div class="panel" id="p-rechner">
 
   <section>
     <h2>Gabel</h2>
@@ -99,6 +123,117 @@
     <summary>Datenbasis</summary>
     <p class="note">Gabeln: Fox 40 Tuning Guide (GRIP2), Mondraker-Setup-Guides (Fox 38). Dämpfer: Santa Cruz V10- und Bullit-Tabellen (Coil), PX-Setup-Werte (emtbforums, umgerechnet auf den Vivid), SRAM- und Forbidden-Angaben (Vivid). Für Bikes ohne eigene Tabelle wird der Dämpfer über das Übersetzungsverhältnis (Federweg / Hub) gerechnet; daher die größere ±-Spanne.</p>
   </details>
+  </div>
+
+  <div class="panel hidden" id="p-sag">
+    <section>
+      <h2>Gabel-Sag korrigieren</h2>
+      <p class="note" id="sagForkInfo"></p>
+      <div class="row">
+        <div><label for="sfPsi">Aktueller Druck (psi)</label><input id="sfPsi" type="number" inputmode="decimal"></div>
+        <div><label for="sfMm">Gemessener Sag (mm)</label><input id="sfMm" type="number" inputmode="decimal" placeholder="O-Ring"></div>
+      </div>
+      <table id="sfOut"></table>
+    </section>
+    <section>
+      <h2>Dämpfer-Sag korrigieren</h2>
+      <p class="note" id="sagShockInfo"></p>
+      <div class="row">
+        <div><label for="ssVal" id="ssValLbl">Aktueller Druck (psi)</label><input id="ssVal" type="number" inputmode="decimal"></div>
+        <div><label for="ssMm">Gemessener Sag (mm am Dämpfer)</label><input id="ssMm" type="number" inputmode="decimal" placeholder="O-Ring am Kolben"></div>
+      </div>
+      <table id="ssOut"></table>
+    </section>
+    <section>
+      <h2>So misst du richtig</h2>
+      <ol>
+        <li>In voller Montur, Druckstufen offen. Am besten jemand hält das Bike.</li>
+        <li>Stehend in Fahrposition, Gewicht mittig, ein paar Mal federn und ruhig stehen bleiben.</li>
+        <li>O-Ring an die Dichtung schieben, vorsichtig absteigen, ohne weiter einzufedern.</li>
+        <li>Abstand O-Ring zur Dichtung messen. Am Dämpfer zählt der Weg am Kolben, nicht am Hinterrad.</li>
+        <li>Nach jeder Korrektur neu messen. Luftfedern sind nicht linear, nach 1–2 Runden passt es.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="panel hidden" id="p-reifen">
+    <section>
+      <h2>Reifendruck</h2>
+      <div class="row">
+        <div><label for="tBike">Bikegewicht (kg)</label><input id="tBike" type="number" inputmode="decimal" step="0.5"></div>
+        <div><label for="tWidth">Reifenbreite</label><select id="tWidth">
+          <option value="2.3">2,3"</option><option value="2.4" selected>2,4"</option><option value="2.5">2,5"</option><option value="2.6">2,6"</option></select></div>
+      </div>
+      <label for="tCasing">Karkasse</label>
+      <select id="tCasing">
+        <option value="trail">Leicht/Trail (z. B. EXO, SuperTrail)</option>
+        <option value="enduro" selected>Enduro (z. B. EXO+, DoubleDown, SuperGravity)</option>
+        <option value="dh">Downhill (z. B. DH, SuperDownhill)</option>
+      </select>
+      <label for="tGround">Untergrund</label>
+      <select id="tGround">
+        <option value="normal" selected>Normal, trocken</option>
+        <option value="wet">Nass, schmierig, Wurzeln</option>
+        <option value="rock">Felsig, schnell, Bikepark</option>
+      </select>
+      <label class="check"><input id="tInsert" type="checkbox"><span>Reifeneinlage (CushCore, Huck Norris o. ä.)</span></label>
+      <table id="tOut"></table>
+      <p class="note">Gilt für Tubeless. Systemgewicht = Fahrgewicht inklusive Ausrüstung plus Bike. Vorne bewusst weniger als hinten. Mit Schlauch 2–3 psi mehr.</p>
+    </section>
+  </div>
+
+  <div class="panel hidden" id="p-log">
+    <section>
+      <h2 id="logTitle">Neuer Eintrag</h2>
+      <div class="row">
+        <div><label for="lDate">Datum</label><input id="lDate" type="date"></div>
+        <div><label for="lRider">Fahrer</label><input id="lRider" type="text" list="riders" placeholder="z. B. Micha"><datalist id="riders"></datalist></div>
+      </div>
+      <label for="lBike">Bike</label><select id="lBike"></select>
+      <label>Gabel</label>
+      <div class="row">
+        <div><input id="lFPsi" type="text" placeholder="Druck (psi)"></div>
+        <div><input id="lFReb" type="text" placeholder="Rebound, z. B. 6/6"></div>
+      </div>
+      <div class="row">
+        <div><input id="lFComp" type="text" placeholder="Druckstufe"></div>
+        <div><input id="lFExtra" type="text" placeholder="Token / Sag"></div>
+      </div>
+      <label>Dämpfer</label>
+      <div class="row">
+        <div><input id="lSPsi" type="text" placeholder="Druck / Feder"></div>
+        <div><input id="lSReb" type="text" placeholder="Rebound"></div>
+      </div>
+      <div class="row">
+        <div><input id="lSComp" type="text" placeholder="Druckstufe"></div>
+        <div><input id="lSExtra" type="text" placeholder="Vorspannung"></div>
+      </div>
+      <label>Reifen (psi vorne / hinten)</label>
+      <input id="lTire" type="text" placeholder="z. B. 21/24">
+      <label for="lNote">Notiz</label>
+      <textarea id="lNote" placeholder="z. B. Finale, Gabel taucht in Kompressionen zu tief ein"></textarea>
+      <button class="btn" id="lFill">Werte aus Rechner übernehmen</button>
+      <button class="btn main" id="lSave">Speichern</button>
+      <button class="btn hidden" id="lCancel">Abbrechen</button>
+      <p class="note" id="lMsg"></p>
+    </section>
+    <section>
+      <h2>Einträge</h2>
+      <div class="row">
+        <div><select id="fRider"><option value="">Alle Fahrer</option></select></div>
+        <div><select id="fBike"><option value="">Alle Bikes</option></select></div>
+      </div>
+      <div id="logList"></div>
+    </section>
+    <section>
+      <h2>Sichern &amp; teilen</h2>
+      <p class="note">Das Logbuch liegt nur auf diesem Gerät. Zum Sichern oder Weitergeben an ein anderes Handy: Kopieren, z. B. per WhatsApp an dich selbst schicken, und auf dem anderen Gerät hier einfügen.</p>
+      <button class="btn" id="lExport">Logbuch kopieren</button>
+      <textarea id="lImportTxt" placeholder="Kopiertes Logbuch hier einfügen"></textarea>
+      <button class="btn" id="lImport">Importieren</button>
+      <p class="note" id="lIoMsg"></p>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -152,15 +287,15 @@ const X2_L=[10,10,9,9,8,8,7,7,6,5,4,3,2], X2_H=[8,8,7,6,6,5,5,4,3,2,2,1,1];
 // ===== Bikes =====
 // airCal: psi = airCal * Fahrgewicht(lb) * Übersetzung bei Bike-Sag. coilCal analog für Federrate.
 const BIKES={
-  px:{name:"Amflow PX (150 mm, 210x55)",travel:150,stroke:55,emtb:true,sagAir:.30,sagCoil:.30,airCal:.406,
+  px:{name:"Amflow PX (150 mm, 210x55)",bikeKg:23,travel:150,stroke:55,emtb:true,sagAir:.30,sagCoil:.30,airCal:.406,
       info:"E-MTB, Dämpfer 210x55 bei allen Größen. Amflow rät von Stahlfederdämpfern ab."},
-  v10:{name:"Santa Cruz V10.7 (215 mm, 250x75)",travel:215,stroke:75,emtb:false,sagAir:.30,sagCoil:.225,airCal:.40,
+  v10:{name:"Santa Cruz V10.7 (215 mm, 250x75)",bikeKg:17,travel:215,stroke:75,emtb:false,sagAir:.30,sagCoil:.225,airCal:.40,
       coil:{rs:kg=>interp(SC_KG,[300,350,400,450,500,550,600,650],kg)*215/208, fox:kg=>interp(SC_KG,[350,400,450,500,550,600,650,700],kg)*215/208},
       info:"Serie: Fox DHX2 Factory Coil, Fox 40 Factory 203 mm. Santa Cruz hat für das V10.7 keine Federtabelle veröffentlicht; Werte aus der V10-8-Tabelle, umgerechnet auf 215 statt 208 mm Federweg (ca. +3 %). Sag-Ziel wie beim V10 8: 22–23 %."},
-  bullit3:{name:"Santa Cruz Bullit E-MTB 2021–2024 (170 mm, 230x62,5)",travel:170,stroke:62.5,emtb:true,sagAir:.30,sagCoil:.30,airCal:.388,
+  bullit3:{name:"Santa Cruz Bullit E-MTB 2021–2024 (170 mm, 230x62,5)",bikeKg:23,travel:170,stroke:62.5,emtb:true,sagAir:.30,sagCoil:.30,airCal:.388,
       coil:{rs:kg=>interp(SC_KG,[300,350,400,450,500,550,600,650],kg), fox:kg=>interp(SC_KG,[350,400,450,500,550,600,650,700],kg)},
       info:"Gleicher Rahmen von 2021 bis 2024. Werte laut Santa Cruz für Super Deluxe Air und RockShox-Coil; Fox-Federhärten wie beim V10 eine Stufe (50 lbs/in) härter. Für das Bullit ab 2025 Maße unter „Eigenes Bike“ eintragen."},
-  custom:{name:"Eigenes Bike (Federweg und Hub eingeben)",travel:160,stroke:60,emtb:false,sagAir:.30,sagCoil:.28,airCal:.40,
+  custom:{name:"Eigenes Bike (Federweg und Hub eingeben)",bikeKg:15,travel:160,stroke:60,emtb:false,sagAir:.30,sagCoil:.28,airCal:.40,
       info:"Dämpferwerte werden über das Übersetzungsverhältnis geschätzt. Den Sag unbedingt nachmessen."}
 };
 
@@ -190,7 +325,7 @@ const SHOCKS={
 const GEAR=[["ausr","Ausrüstung (Helm, Schuhe, Protektoren, Rucksack …)",6.5]];
 const $=id=>document.getElementById(id);
 function load(){try{return JSON.parse(localStorage.getItem("fwr2")||"{}");}catch(e){return {};}}
-function save(o){try{localStorage.setItem("fwr2",JSON.stringify(o));}catch(e){}}
+function save(o){try{localStorage.setItem("fwr2",JSON.stringify({...load(),...o}));}catch(e){}}
 const st=load();
 
 $("gear").innerHTML=GEAR.map(([k,l,d])=>`<span>${l}</span><input type="number" inputmode="decimal" min="0" max="15" step="0.1" id="g_${k}" value="${st["g_"+k]??d}">`).join("");
@@ -216,6 +351,7 @@ fillTravel(st.forkTravel);
 const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
 const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
 
+let CUR={};
 function render(){
   const bk=$("bike").value, b={...BIKES[bk]};
   $("customBike").classList.toggle("hidden",bk!=="custom");
@@ -232,6 +368,7 @@ function render(){
   const fk=$("fork").value, f=FORKS[fk], tr=+$("forkTravel").value, fr=f.calc(kg,tr);
   const add=!f.e && $("emtb").checked;
   const fpsi=clamp(Math.round(fr.psi*(add?1.05:1)),30,f.max);
+  CUR={bk,b,kg,fork:{name:f.name,psi:fpsi,travel:tr,target:tr*.2,max:f.max,rows:fr.rows}};
   $("forkOut").innerHTML=row("Luftdruck",`<b>${fpsi} psi</b> <span class="pm">±5</span>`)+
     row("Sag-Ziel",`20 % = ca. ${Math.round(tr*.2)} mm am O-Ring`)+
     fr.rows.map(r=>row(r[0],r[1])).join("");
@@ -272,12 +409,170 @@ function render(){
     }
     if(bk==="px") html+=row("Hinweis","Amflow rät beim PX von Stahlfederdämpfern ab.");
   }
+  CUR.shock={name:s.name,type:s.type,stroke:b.stroke,
+    target:b.stroke*(s.type==="air"?b.sagAir:b.sagCoil),
+    psi:s.type==="air"?clamp(Math.round(b.airCal*lb*LR*s.f/5)*5,50,350):null,
+    rate:s.type==="coil"?Math.round((b.coil?b.coil[s.brand](kg):0.72*lb*LR/((b.stroke/25.4)*b.sagCoil))/(s.brand==="fox"?25:50))*(s.brand==="fox"?25:50):null,
+    step:s.brand==="fox"?25:50,rows:s.rows(rebKg)};
   html+=s.rows(rebKg).map(r=>row(r[0],r[1])).join("");
   $("shockOut").innerHTML=html;
 
   const o={bike:bk,rider:$("rider").value,fork:fk,forkTravel:tr,shock:sk,emtb:$("emtb").checked,cTravel:$("cTravel").value,cStroke:$("cStroke").value,spring:$("spring").value};
   GEAR.forEach(([k])=>o["g_"+k]=$("g_"+k).value); save(o);
+  renderSag(); renderTire();
 }
+
+
+// ===== Sag-Korrektur =====
+const num=id=>parseFloat(String($(id).value).replace(",","."));
+let sagSel="";
+function renderSag(){
+  if(!CUR.fork) return;
+  const F=CUR.fork, S=CUR.shock;
+  const sel=$("bike").value+"|"+$("fork").value+"|"+$("shock").value+"|"+F.travel;
+  if(sel!==sagSel){ sagSel=sel; $("sfPsi").value=F.psi; $("ssVal").value=S.type==="air"?S.psi:(parseFloat($("spring").value)||S.rate); }
+  $("sagForkInfo").textContent=`${F.name}, ${F.travel} mm. Ziel 20 % = ${fmt(F.target)} mm.`;
+  const p=num("sfPsi"), m=num("sfMm");
+  if(p>0 && m>0){
+    const np=clamp(Math.round(p*Math.pow(m/F.target,0.6)),30,F.max), d=np-p, pct=m/F.travel*100;
+    const okk=Math.abs(m-F.target)<=3;
+    $("sfOut").innerHTML=row("Dein Sag",`${fmt(m,0)} mm = ${Math.round(pct)} %`)+
+      row("Neuer Druck",okk?`<b class="ok">passt, ${p} psi lassen</b>`:`<b>${np} psi</b> (${d>0?"+":""}${d} psi)`)+
+      (okk?"":row("Rebound",d>0?"1–2 Klicks zudrehen (langsamer)":"1–2 Klicks aufdrehen (schneller)"));
+  } else $("sfOut").innerHTML="";
+  const air=S.type==="air";
+  $("ssValLbl").textContent=air?"Aktueller Druck (psi)":"Aktuelle Feder (lbs/in)";
+  $("sagShockInfo").textContent=`${S.name}, Hub ${fmt(S.stroke)} mm. Ziel ${Math.round(S.target/S.stroke*100)} % = ${fmt(S.target)} mm.`;
+  const v=num("ssVal"), sm=num("ssMm");
+  if(v>0 && sm>0){
+    const pct=sm/S.stroke*100, okk=Math.abs(sm-S.target)<=1.5;
+    let out=row("Dein Sag",`${fmt(sm)} mm = ${Math.round(pct)} %`);
+    if(air){
+      const np=clamp(Math.round(v*Math.pow(sm/S.target,0.6)/5)*5,50,350), d=np-v;
+      out+=row("Neuer Druck",okk?`<b class="ok">passt, ${v} psi lassen</b>`:`<b>${np} psi</b> (${d>0?"+":""}${d} psi)`);
+      if(!okk) out+=row("Rebound",d>0?"1–2 Klicks zudrehen (langsamer)":"1–2 Klicks aufdrehen (schneller)");
+    } else {
+      const raw=v*sm/S.target, nr=Math.round(raw/S.step)*S.step;
+      out+=row("Passende Feder",okk||nr===v?`<b class="ok">passt, ${v} lbs/in behalten</b>`:`<b>${nr} lbs/in</b> (statt ${v})`);
+      if(!okk) out+=row("Hinweis","Nicht über die Vorspannung ausgleichen, mehr als 2 Umdrehungen verschlechtern das Ansprechen.");
+    }
+    $("ssOut").innerHTML=out;
+  } else $("ssOut").innerHTML="";
+}
+
+// ===== Reifendruck =====
+let tireBike="";
+function renderTire(){
+  if(!CUR.fork) return;
+  if(tireBike!==CUR.bk){ tireBike=CUR.bk; const st2=load(); $("tBike").value=(st2.tBikeKg||{})[CUR.bk]??CUR.b.bikeKg; }
+  const sys=CUR.kg+(num("tBike")||0);
+  let r=0.225*sys+1;
+  r+={"2.3":1.5,"2.4":0,"2.5":-0.75,"2.6":-1.5}[$("tWidth").value];
+  r+={trail:1.5,enduro:0,dh:-1}[$("tCasing").value];
+  r+={normal:0,wet:-1.5,rock:1}[$("tGround").value];
+  let f=r-2.5;
+  if($("tInsert").checked){ r-=1.5; f-=1; }
+  r=Math.max(17,Math.round(r*2)/2); f=Math.max(15,Math.round(f*2)/2);
+  const bar=v=>fmt(v/14.504,2);
+  $("tOut").innerHTML=row("Systemgewicht",fmt(sys)+" kg")+
+    row("Vorne",`<span class="big">${fmt(f).replace(",0","")} psi</span> <span class="pm">(${bar(f)} bar)</span>`)+
+    row("Hinten",`<span class="big">${fmt(r).replace(",0","")} psi</span> <span class="pm">(${bar(r)} bar)</span>`)+
+    row("Spanne","±1,5 psi, nach Gefühl: Felge schlägt durch → mehr, Reifen springt/rutscht → weniger");
+  const st2=load(); st2.tBikeKg=st2.tBikeKg||{}; st2.tBikeKg[CUR.bk]=$("tBike").value;
+  st2.tWidth=$("tWidth").value; st2.tCasing=$("tCasing").value; st2.tGround=$("tGround").value; st2.tInsert=$("tInsert").checked; save(st2);
+}
+(function(){ const st2=load(); ["tWidth","tCasing","tGround"].forEach(k=>{ if(st2[k]) $(k).value=st2[k]; }); if(st2.tInsert) $("tInsert").checked=true; })();
+
+// ===== Logbuch =====
+const LKEY="fwr-log";
+function logLoad(){ try{return JSON.parse(localStorage.getItem(LKEY)||"[]");}catch(e){return [];} }
+function logSave(a){ try{localStorage.setItem(LKEY,JSON.stringify(a)); return true;}catch(e){ return false; } }
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LF=["lDate","lRider","lBike","lFPsi","lFReb","lFComp","lFExtra","lSPsi","lSReb","lSComp","lSExtra","lTire","lNote"];
+let editId=null;
+for(const [k,b] of Object.entries(BIKES)) $("lBike").add(new Option(b.name.replace(/ \(.*\)$/,""),k));
+function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function resetForm(){ LF.forEach(k=>{ if(k!=="lRider"&&k!=="lBike") $(k).value=""; }); $("lDate").value=today(); $("lBike").value=$("bike").value; editId=null; $("logTitle").textContent="Neuer Eintrag"; $("lCancel").classList.add("hidden"); }
+const vals=(rows,pre)=>rows.filter(r=>r[0].startsWith(pre)).map(r=>String(r[1]).replace(/ Klicks?/,"").replace(/,.*$/,"")).join("/");
+$("lFill").onclick=()=>{
+  const F=CUR.fork,S=CUR.shock;
+  $("lBike").value=$("bike").value;
+  $("lFPsi").value=F.psi+" psi"; $("lFReb").value=vals(F.rows,"Rebound"); $("lFComp").value=vals(F.rows,"Druckstufe");
+  $("lSPsi").value=S.type==="air"?S.psi+" psi":((parseFloat($("spring").value)||S.rate)+" lbs/in");
+  $("lSReb").value=vals(S.rows,"Rebound"); $("lSComp").value=vals(S.rows,"Druckstufe");
+  const t=$("tOut").querySelectorAll(".big"); if(t.length===2) $("lTire").value=t[0].textContent.replace(" psi","")+"/"+t[1].textContent.replace(" psi","");
+  $("lMsg").textContent="Startwerte eingetragen. Ändere sie auf das, was wirklich eingestellt ist.";
+};
+$("lSave").onclick=()=>{
+  const e={}; LF.forEach(k=>e[k]=$(k).value.trim());
+  if(!e.lRider){ $("lMsg").textContent="Bitte einen Fahrer eintragen."; return; }
+  const a=logLoad();
+  if(editId){ const i=a.findIndex(x=>x.id===editId); if(i>=0) a[i]={...a[i],...e}; }
+  else a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...e});
+  $("lMsg").textContent=logSave(a)?"Gespeichert.":"Speichern nicht möglich (Browser-Speicher gesperrt).";
+  resetForm(); renderLog();
+};
+$("lCancel").onclick=()=>{ resetForm(); $("lMsg").textContent=""; };
+function renderLog(){
+  const a=logLoad();
+  const riders=[...new Set(a.map(x=>x.lRider).filter(Boolean))].sort();
+  $("riders").innerHTML=riders.map(r=>`<option value="${esc(r)}">`).join("");
+  const fr=$("fRider").value, fb=$("fBike").value;
+  $("fRider").innerHTML='<option value="">Alle Fahrer</option>'+riders.map(r=>`<option${r===fr?" selected":""}>${esc(r)}</option>`).join("");
+  $("fBike").innerHTML='<option value="">Alle Bikes</option>'+Object.entries(BIKES).map(([k,b])=>`<option value="${k}"${k===fb?" selected":""}>${esc(b.name.replace(/ \(.*\)$/,""))}</option>`).join("");
+  const list=a.filter(x=>(!fr||x.lRider===fr)&&(!fb||x.lBike===fb)).sort((x,y)=>(y.lDate||"").localeCompare(x.lDate||"")||y.id.localeCompare(x.id));
+  if(!list.length){ $("logList").innerHTML='<p class="note">Noch keine Einträge.</p>'; return; }
+  const d=t=>t?t.split("-").reverse().join("."):"";
+  const line=(lbl,parts)=>{ const p=parts.filter(Boolean); return p.length?`<p><b>${lbl}:</b> ${p.map(esc).join(" · ")}</p>`:""; };
+  $("logList").innerHTML=list.map(x=>`<div class="entry">
+    <div class="hd">${esc(x.lRider)} · ${esc((BIKES[x.lBike]?.name||x.lBike||"").replace(/ \(.*\)$/,""))}<span>${d(x.lDate)}</span></div>
+    ${line("Gabel",[x.lFPsi,x.lFReb&&"Reb "+x.lFReb,x.lFComp&&"Comp "+x.lFComp,x.lFExtra])}
+    ${line("Dämpfer",[x.lSPsi,x.lSReb&&"Reb "+x.lSReb,x.lSComp&&"Comp "+x.lSComp,x.lSExtra])}
+    ${line("Reifen",[x.lTire])}
+    ${x.lNote?`<p>${esc(x.lNote)}</p>`:""}
+    <button class="btn small" data-edit="${x.id}">Bearbeiten</button><button class="btn small" data-copy="${x.id}">Als Vorlage</button><button class="btn small danger" data-del="${x.id}">Löschen</button>
+  </div>`).join("");
+}
+$("logList").onclick=ev=>{
+  const t=ev.target, a=logLoad();
+  const id=t.dataset.edit||t.dataset.copy||t.dataset.del; if(!id) return;
+  const x=a.find(y=>y.id===id); if(!x) return;
+  if(t.dataset.del){
+    if(t.dataset.armed){ logSave(a.filter(y=>y.id!==id)); renderLog(); }
+    else { t.dataset.armed="1"; t.textContent="Wirklich löschen?"; setTimeout(()=>{ if(t.isConnected){ delete t.dataset.armed; t.textContent="Löschen"; } },4000); }
+    return;
+  }
+  LF.forEach(k=>$(k).value=x[k]??"");
+  if(t.dataset.edit){ editId=id; $("logTitle").textContent="Eintrag bearbeiten"; $("lCancel").classList.remove("hidden"); }
+  else { editId=null; $("lDate").value=today(); $("logTitle").textContent="Neuer Eintrag (Vorlage)"; $("lCancel").classList.remove("hidden"); }
+  $("lMsg").textContent=""; $("p-log").scrollIntoView({behavior:"smooth"});
+};
+$("fRider").onchange=renderLog; $("fBike").onchange=renderLog;
+$("lExport").onclick=async()=>{
+  const txt="FWR-LOG:"+JSON.stringify(logLoad());
+  try{ await navigator.clipboard.writeText(txt); $("lIoMsg").textContent="Kopiert ("+logLoad().length+" Einträge). Jetzt z. B. in WhatsApp einfügen."; }
+  catch(e){ $("lImportTxt").value=txt; $("lImportTxt").select(); $("lIoMsg").textContent="Automatisches Kopieren nicht erlaubt. Der Text steht im Feld unten, bitte selbst kopieren."; }
+};
+$("lImport").onclick=()=>{
+  try{
+    let t=$("lImportTxt").value.trim(); if(t.startsWith("FWR-LOG:")) t=t.slice(8);
+    const inc=JSON.parse(t); if(!Array.isArray(inc)) throw 0;
+    const a=logLoad(), ids=new Set(a.map(x=>x.id)); let n=0;
+    inc.forEach(x=>{ if(x&&x.id&&!ids.has(x.id)){ a.push(x); n++; } });
+    logSave(a); $("lImportTxt").value=""; $("lIoMsg").textContent=n+" neue Einträge übernommen."; renderLog();
+  }catch(e){ $("lIoMsg").textContent="Das sieht nicht wie ein kopiertes Logbuch aus."; }
+};
+
+// ===== Reiter =====
+function showTab(t){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  ["rechner","sag","reifen","log"].forEach(x=>$("p-"+x).classList.toggle("hidden",x!==t));
+  $("shared").classList.toggle("hidden",t==="log");
+  const st2=load(); st2.tab=t; save(st2);
+  if(t==="log") renderLog();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
 function onChange(e){
   if(e.target.id==="fork") fillTravel();
@@ -287,6 +582,8 @@ function onChange(e){
 document.addEventListener("change",onChange);
 document.addEventListener("input",e=>{ if(e.target.tagName==="INPUT" && e.target.type==="number") render(); });
 render();
+resetForm();
+showTab(load().tab||"rechner");
 
 try{ if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
 </script>
