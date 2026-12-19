@@ -640,21 +640,20 @@ const TQ={
     ["E","Schraube M3x12","Kettenstrebenschutz D","","0,1 (handfest)"],
     ["L","Schraube M3x12","Kabelführung am Ausfallende","","0,1 (handfest)"]]]],
   warn:"UDH-Schraube hat <b>Linksgewinde</b>. Lagerachsen und Dämpferschrauben: Loctite 242 nur aufs Gewinde, Fett auf den Schaft. Die M3-Schrauben (0,1 Nm laut Santa Cruz) nur handfest. Für die Steckachse gilt der aufgedruckte Wert."},
- v10:{src:"Quelle: Santa Cruz Produkt-Support V10.8 (MY24). Für das V10.7 veröffentlicht Santa Cruz online keine eigene Tabelle; Buchstaben passen daher evtl. nicht zu V10.7-Zeichnungen.",
+ v10:{src:"Quelle: Santa Cruz Explosionszeichnungen V10.7 (deine Screenshots). Die Zeichnungen haben keine Buchstaben, daher Nummern hier und Teilenummer in der Zeile.",
   groups:[
    ["Hauptrahmen, oberer und unterer Link",[
-    ["I","Lagerachse M15x68,5","Link-Drehpunkt","","20"],
-    ["M","Lagerachse M15x72","Link-Drehpunkt","","20"],
-    ["A","Dämpferschraube M8x50","Dämpferaufnahme","","22"],
-    ["D","Dämpferschraube M8x45","Dämpferaufnahme","","20"],
-    ["B","Schraube M8x22, flacher Kopf","Link / Dämpferaufnahme","","16"],
-    ["L","Schraube M6x20","Gegenschraube Lagerachse","","9"],
-    ["G","Fettnippel M6","Link","","9"],
-    ["F","Madenschraube M5x5","Link, bündig eindrehen","","0,5"]]],
+    ["1","Schraube M8x25, flacher Kopf","Link-Drehpunkte am Rahmen, beidseitig · Teil-Nr. 26-15205","4x","16"],
+    ["2","Schraube M8x1,25x45, flacher Kopf, schwarz","Dämpferaufnahmen · Teil-Nr. 26-20091","2x","22"],
+    ["3","Lagerachse M15x1,5x80,5","Unterer Link am Tretlager · Teil-Nr. 08-16292","2x","20"],
+    ["4","Schraube M6x20 (mit Konus- und Unterlegscheibe)","Gegenschraube der Lagerachsen · Teil-Nr. 26-15947","2x","9"]]],
    ["Hinterbau und Achse",[
-    ["I","Hinterachse 12x182","Steckachse hinten","","12–15"],
-    ["L","Schraube M6x20","Hinterbau","","9"]]]],
-  warn:"<b>Achtung:</b> Das sind die Werte des V10.8. Lagerachsen (20 Nm) und Dämpferschrauben (20–22 Nm) sind bei Santa Cruz modellübergreifend gleich. Prüf die Werte trotzdem im V10.7-Handbuch oder auf den Bauteilen."}
+    ["5","Steckachse 183 mm (Collet)","Hinterachse, Schaft und Gewinde fetten · Teil-Nr. 08-15208","1x","4"],
+    ["6","Schraube M6x30","Klemmung Achs-Konus, Gewinde fetten · Teil-Nr. 26-17683","1x","9"],
+    ["7","Madenschraube M4x4","Flip-Chip links (NDS) · Teil-Nr. 26-11927","1x","1"],
+    ["8","Schraube 142x12 (Ausfallende)","Schaltauge / Ausfallende rechts · Teil-Nr. 26-15634","1x","12"],
+    ["9","Schraube M3x12","Kettenstrebenschutz, Gewinde fetten · Teil-Nr. 26-15939","1x","0,5"]]]],
+  warn:"<b>Steckachse nur 4 Nm</b>, Schaft, Gewinde und Konus fetten. Alle anderen Schrauben: Loctite 242 aufs Gewinde (außer M6x30 und M3x12: fetten). Lagerachsen: Fett nur auf den Schaft. Bremsaufnahme-Spacer je nach Flip-Chip-Stellung: siehe Santa-Cruz-Dokument „Chainstay Adjust – Flip Chip MY19 V10“."}
 };
 function renderTorque(){
   const k=$("tqBike").value, t=TQ[k];
