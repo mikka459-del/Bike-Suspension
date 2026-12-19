@@ -35,6 +35,7 @@
   details{margin-top:10px}
   summary{cursor:pointer;color:var(--accent);font-size:.9rem}
   ol{padding-left:20px;margin:8px 0} li{margin:4px 0;font-size:.9rem}
+  h3.grp{font-size:.9rem;margin:16px 0 2px;padding:6px 8px;background:#11151a;border-left:3px solid var(--accent);border-radius:4px}
   .tqr{display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:baseline}
   .tqr .p{color:var(--accent);font-weight:700;font-size:1.05rem}
   .tqr .n{font-weight:700;font-size:1.1rem;white-space:nowrap}
@@ -605,44 +606,60 @@ $("lImport").onclick=()=>{
 
 // ===== Anzugsmomente =====
 const TQ={
- px:{src:"Quelle: Amflow PX Maintenance Manual, Seite 7 (Bolt Specifications). Gilt für PX Carbon und PX Carbon Pro.",
-  rows:[["A","Dämpferschraube vorne","Vordere Dämpferaufnahme am Unterrohr","1x · 5er Inbus","15–18"],
-   ["B","Dämpferschraube hinten","Hinteres Dämpferauge am Joch","1x · 6er Inbus","20–24"],
-   ["C","Drehpunkt Sitzrohr","Umlenkhebel am Sitzrohr, links und rechts","2x · 6er Inbus","20–24"],
-   ["D","Joch an der Umlenkung","Verbindung Joch und Umlenkhebel","2x · 6er Inbus","20–24"],
-   ["E","Drehpunkt Sitzstrebe","Sitzstrebe am Umlenkhebel, oberes Ende","2x · 6er Inbus","20–24"],
-   ["F","Drehpunkt Ausfallende","Sitzstrebe an Kettenstrebe, nahe Hinterachse","2x · 5er Inbus","15–18"],
-   ["G","Hauptlager links","Kettenstrebe am Tretlagerbereich, linke Seite","1x · 6er Inbus","24"],
-   ["H","Hauptlager rechts","Kettenstrebe am Tretlagerbereich, rechte Seite","1x · 6er Inbus","24"],
-   ["I","Flaschenhalter","Unterrohr","2x · 3er Inbus","1,3–1,5"]],
+ px:{src:"Quelle: Amflow PX Maintenance Manual, Seite 7 (Bolt Specifications). Buchstaben wie in der Zeichnung dort. Gilt für PX Carbon und PX Carbon Pro.",
+  groups:[
+   ["Hauptrahmen, Umlenkung und Dämpfer",[
+    ["A","Dämpferschraube vorne","Vordere Dämpferaufnahme am Unterrohr","1x · 5er Inbus","15–18"],
+    ["B","Dämpferschraube hinten","Hinteres Dämpferauge am Joch","1x · 6er Inbus","20–24"],
+    ["C","Drehpunkt Sitzrohr","Umlenkhebel am Sitzrohr","2x · 6er Inbus","20–24"],
+    ["D","Joch an der Umlenkung","Verbindung Joch und Umlenkhebel","2x · 6er Inbus","20–24"],
+    ["G","Hauptlager links","Kettenstrebe am Tretlagerbereich, links","1x · 6er Inbus","24"],
+    ["H","Hauptlager rechts","Kettenstrebe am Tretlagerbereich, rechts","1x · 6er Inbus","24"],
+    ["I","Flaschenhalter","Unterrohr","2x · 3er Inbus","1,3–1,5"]]],
+   ["Hinterbau",[
+    ["E","Drehpunkt Sitzstrebe","Sitzstrebe am Umlenkhebel","2x · 6er Inbus","20–24"],
+    ["F","Drehpunkt Ausfallende","Sitzstrebe an Kettenstrebe, nahe Hinterachse","2x · 5er Inbus","15–18"]]]],
   warn:"Laut Amflow: Kontaktflächen reinigen und auf alle Gewinde Schraubensicherung geben."},
- bullit3:{src:"Quelle: Santa Cruz Produkt-Support Bullit 3 (MY23). Für MY21 hat Santa Cruz online keine eigene Tabelle; Rahmen-Generation gleich, Werte am Bauteil gegenprüfen.",
-  rows:[["1","Lagerachsen M15x91","Oberer und unterer Link, Drehpunkte (2x)","","20"],
-   ["2","Lagerachse M15x72","Link-Drehpunkt","","20"],
-   ["3","Linkschraube M10x23","Link, beidseitig (2x)","","16"],
-   ["4","Dämpferschrauben M8x50","Dämpferauge oben und unten","","22"],
-   ["5","Schraube M6x20","Link (3x)","","9"],
-   ["6","Schraube M8x20","Link bzw. Hinterbau an der Achse","","12,5"],
-   ["7","UDH-Schaltaugenschraube","Ausfallende rechts, Linksgewinde","","20"],
-   ["8","Fettnippel M6","Unterer Link","","9"],
-   ["9","Madenschraube M5x5","Unterer Link, bündig eindrehen","","0,5"]],
-  warn:"UDH-Schraube hat <b>Linksgewinde</b>. Lagerachsen und Dämpferschrauben: Loctite 242 nur aufs Gewinde, Fett auf den Schaft."},
- v10:{src:"Quelle: Santa Cruz Produkt-Support V10.8 (MY24). Für das V10.7 veröffentlicht Santa Cruz online keine eigene Tabelle.",
-  rows:[["1","Lagerachse M15x68,5","Link-Drehpunkt","","20"],
-   ["2","Lagerachse M15x72","Link-Drehpunkt","","20"],
-   ["3","Dämpferschraube M8x50","Dämpferaufnahme","","22"],
-   ["4","Dämpferschraube M8x45","Dämpferaufnahme","","20"],
-   ["5","Schraube M8x22, flacher Kopf","Dämpferaufnahme / Link","","16"],
-   ["6","Schraube M6x20","Link","","9"],
-   ["7","Hinterachse 12x182","Steckachse hinten","","12–15"],
-   ["8","Fettnippel M6","Link","","9"],
-   ["9","Madenschraube M5x5","Link, bündig eindrehen","","0,5"]],
+ bullit3:{src:"Quelle: Santa Cruz Produkt-Support Bullit 3 (MY23). Buchstaben wie in den Santa-Cruz-Zeichnungen „Linkage“ und „Rear Axle“. Für MY21 keine eigene Tabelle online; Rahmen-Generation gleich.",
+  groups:[
+   ["Hauptrahmen, oberer und unterer Link (Zeichnung „Linkage“)",[
+    ["A","Linkschraube M10x23","Oberer Link am Sitzrohr, beidseitig","2x","16"],
+    ["C","Lagerachse M15x91","Drehpunkt oberer Link/Hinterbau und unterer Link","2x","20"],
+    ["L","Lagerachse M15x72","Unterer Link am Tretlager","1x","20"],
+    ["F","Schraube M6x20 (mit Scheiben D, E)","Gegenschraube der Lagerachsen","3x","9"],
+    ["G","Dämpferschraube M8x50","Dämpferauge oben am oberen Link","1x","22"],
+    ["M","Dämpferschraube M8x50","Dämpferauge unten am Rahmen","1x","22"],
+    ["J","Schraube M8x20","Motorbefestigung, linke Seite","","12,5"],
+    ["I","Schraube M3x12","Abdeckung Kabeleinlass (H)","","0,1 (handfest)"],
+    ["–","Fettnippel M6","Unterer Link","","9"],
+    ["–","Madenschraube M5x5","Unterer Link, bündig eindrehen","","0,5"]]],
+   ["Hinterbau und Achse (Zeichnung „Rear Axle“)",[
+    ["C","UDH-Schraube","Schaltauge B, Ausfallende rechts, Linksgewinde","","20"],
+    ["G","Schraube M8x20","Motorbefestigung, rechte Seite","3x","12,5"],
+    ["H","Schraube M4x12","Abdeckung I an der Sitzstrebe, Gewinde fetten","2x","0,65"],
+    ["E","Schraube M3x12","Kettenstrebenschutz D","","0,1 (handfest)"],
+    ["L","Schraube M3x12","Kabelführung am Ausfallende","","0,1 (handfest)"]]]],
+  warn:"UDH-Schraube hat <b>Linksgewinde</b>. Lagerachsen und Dämpferschrauben: Loctite 242 nur aufs Gewinde, Fett auf den Schaft. Die M3-Schrauben (0,1 Nm laut Santa Cruz) nur handfest. Für die Steckachse gilt der aufgedruckte Wert."},
+ v10:{src:"Quelle: Santa Cruz Produkt-Support V10.8 (MY24). Für das V10.7 veröffentlicht Santa Cruz online keine eigene Tabelle; Buchstaben passen daher evtl. nicht zu V10.7-Zeichnungen.",
+  groups:[
+   ["Hauptrahmen, oberer und unterer Link",[
+    ["I","Lagerachse M15x68,5","Link-Drehpunkt","","20"],
+    ["M","Lagerachse M15x72","Link-Drehpunkt","","20"],
+    ["A","Dämpferschraube M8x50","Dämpferaufnahme","","22"],
+    ["D","Dämpferschraube M8x45","Dämpferaufnahme","","20"],
+    ["B","Schraube M8x22, flacher Kopf","Link / Dämpferaufnahme","","16"],
+    ["L","Schraube M6x20","Gegenschraube Lagerachse","","9"],
+    ["G","Fettnippel M6","Link","","9"],
+    ["F","Madenschraube M5x5","Link, bündig eindrehen","","0,5"]]],
+   ["Hinterbau und Achse",[
+    ["I","Hinterachse 12x182","Steckachse hinten","","12–15"],
+    ["L","Schraube M6x20","Hinterbau","","9"]]]],
   warn:"<b>Achtung:</b> Das sind die Werte des V10.8. Lagerachsen (20 Nm) und Dämpferschrauben (20–22 Nm) sind bei Santa Cruz modellübergreifend gleich. Prüf die Werte trotzdem im V10.7-Handbuch oder auf den Bauteilen."}
 };
 function renderTorque(){
   const k=$("tqBike").value, t=TQ[k];
   $("tqSrc").textContent=t.src;
-  $("tqOut").innerHTML=t.rows.map(r=>`<div class="tqr"><span class="p">${r[0]}</span><span>${r[1]}</span><span class="n">${r[4]} Nm</span><span class="w">${r[2]}${r[3]?" · "+r[3]:""}</span></div>`).join("");
+  $("tqOut").innerHTML=t.groups.map(([g,rows])=>`<h3 class="grp">${g}</h3>`+rows.map(r=>`<div class="tqr"><span class="p">${r[0]}</span><span>${r[1]}</span><span class="n">${r[4].replace(/ \(.*\)/,"")} Nm</span><span class="w">${r[2]}${r[3]?" · "+r[3]:""}${/\(/.test(r[4])?" · "+r[4].match(/\((.*)\)/)[1]:""}</span></div>`).join("")).join("");
   $("tqWarn").innerHTML=`<div class="warn">${t.warn}</div>`;
   const st2=load(); st2.tqBike=k; save(st2);
   renderImgs();
