@@ -49,8 +49,8 @@
   #viewer.zoom img{width:250%;max-width:none}
   #viewer .x{position:fixed;top:10px;right:12px;font-size:1rem;background:var(--accent);color:#14181d;border:0;border-radius:18px;padding:8px 14px;font-weight:700;z-index:51}
   .warn{border-left:3px solid #e0b341;padding:6px 10px;background:rgba(224,179,65,.08);font-size:.85rem;margin-top:10px}
-  nav.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--bg);padding:8px 0}
-  nav.tabs button{padding:10px 1px;font-size:.78rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+  nav.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);padding:8px 0}
+  nav.tabs button{padding:10px 2px;font-size:.85rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
   nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#14181d;font-weight:700}
   .btn{display:inline-block;padding:11px 14px;font-size:.95rem;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);margin:10px 8px 0 0}
   .btn.main{background:var(--accent);color:#14181d;font-weight:700}
@@ -74,7 +74,6 @@
     <button data-tab="sag">Sag</button>
     <button data-tab="reifen">Reifen</button>
     <button data-tab="log">Logbuch</button>
-    <button data-tab="torque">Schrauben</button>
   </nav>
 
   <div id="shared">
@@ -701,10 +700,12 @@ $("tqBike").onchange=renderTorque;
 
 // ===== Reiter =====
 function showTab(t){
+  if(t==="torque"||!document.getElementById("p-"+t)) t="rechner";
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   ["rechner","sag","reifen","log","torque"].forEach(x=>$("p-"+x).classList.toggle("hidden",x!==t));
   $("shared").classList.toggle("hidden",t==="log"||t==="torque");
   if(t==="torque") renderTorque();
+  if(!$("p-"+t)||t==="torque") t="rechner";
   const st2=load(); st2.tab=t; save(st2);
   if(t==="log") renderLog();
   window.scrollTo(0,0);
