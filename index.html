@@ -297,7 +297,11 @@ const T={
   lsrG2:[9,8,7,7,6,6,5,4,4,3,2,2,1],
   hsrG2:[8,7,6,6,5,5,4,3,3,2,1,1,0],
   f40old:[52,58,64,68,72,76,80,84,87,90,94,97,101],
-  f40oldL:[10,9,8,8,7,7,6,5,5,4,3,3,2]
+  f40oldL:[10,9,8,8,7,7,6,5,5,4,3,3,2],
+  // FOX 38 FLOAT (Owner's Manual 2023 36/38 und 2026 38mm), Bänder auf FOX_KG-Mitten
+  f38fox:[72,76,80,84,89,93,97,102,106,110,114,119,123],
+  g2L:[9,8,7,7,6,6,5,4,4,3,2,2,1], g2H:[8,7,6,6,5,5,4,3,3,2,1,1,0],
+  x2L:[9,8,7,7,7,7,6,5,4,3,3,2,1], x2H:[8,7,7,6,6,5,4,4,3,2,1,0,0]
 };
 const MK_KG=[56.5,60.5,64.5,68.5,72.5,76.5,80.5,84.5,88.5,92.5,96.5,100.5,104.5,108.5,112.5];
 const M={
@@ -342,11 +346,11 @@ const BIKES={
 const mid="Mitte";
 const FORKS={
   f40g2:{name:"Fox 40 Factory GRIP2",travels:[203,200],max:120,e:false,
-    calc:kg=>({psi:interp(FOX_KG,T.f40old,kg),rows:[["Rebound LSR",clk(interp(FOX_KG,T.f40oldL,kg))],["Rebound HSR",clk(interp(FOX_KG,T.f40oldL,kg))],["Druckstufe LSC","6 Klicks"],["Druckstufe HSC",mid]]})},
+    calc:kg=>({psi:interp(FOX_KG,T.f40old,kg),rows:[["Rebound LSR",clk(interp([61,75,88.5,104],[8,6.5,4.5,2],kg))],["Rebound HSR",clk(interp([61,75,88.5,104],[7,5.5,3.5,1],kg))],["Druckstufe LSC","6 Klicks"],["Druckstufe HSC",mid]]})},
   f38g2:{name:"Fox 38 Factory GRIP2 (bis 2024)",travels:[170,160,180],max:125,e:false,
-    calc:(kg,tr)=>({psi:interp(MK_KG,M.f38,kg)+(tr-160)*0.2,rows:[["Rebound LSR",clk(interp(MK_KG,M.f38L,kg))],["Rebound HSR",mid],["Druckstufe HSC",clk(interp(MK_KG,M.f38HSC,kg))],["Druckstufe LSC",clk(interp(MK_KG,M.f38LSC,kg))]]})},
+    calc:kg=>({psi:interp(FOX_KG,T.f38fox,kg),rows:[["Rebound LSR",clk(interp(FOX_KG,T.g2L,kg))],["Rebound HSR",clk(interp(FOX_KG,T.g2H,kg))],["Druckstufe LSC","10 Klicks"],["Druckstufe HSC","5 Klicks"]]})},
   f38x2:{name:"Fox 38 Factory GRIP X2 (ab 2025)",travels:[170,160,180],max:125,e:false,
-    calc:(kg,tr)=>({psi:interp(MK_KG,M.f38,kg)+(tr-160)*0.2,rows:[["Rebound LSR",clk(interp(MK_KG,M.f38L,kg))],["Rebound HSR",mid],["Druckstufe HSC",clk(interp(MK_KG,M.f38HSC,kg))],["Druckstufe LSC",clk(interp(MK_KG,M.f38LSC,kg))]]})}
+    calc:kg=>({psi:interp(FOX_KG,T.f38fox,kg),rows:[["Rebound LSR",clk(interp(FOX_KG,T.x2L,kg))],["Rebound HSR",clk(interp(FOX_KG,T.x2H,kg))],["Druckstufe LSC","10 Klicks"],["Druckstufe HSC","5 Klicks"]]})}
 };
 
 // ===== Dämpfer =====
